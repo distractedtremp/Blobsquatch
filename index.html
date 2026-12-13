@@ -176,8 +176,8 @@ details.preview input{width:100%;accent-color:var(--accent)}
     <div class="logo"><span class="b">BLOB</span><span class="s">SQUATCH</span><small>on NEAR</small></div>
     <nav class="links" aria-label="Blobsquatch links">
       <a class="lnk" href="https://x.com/BlobsquatchNEAR" target="_blank" rel="noopener">X</a>
-      <a class="lnk" href="https://t.me/blobsquatch" target="_blank" rel="noopener">Telegram</a>
-      <a class="btn" href="#buy">Buy<span class="full"> $BLOBSQUATCH</span></a>
+      <a class="lnk" id="tgTop" target="_blank" rel="noopener" hidden>Telegram</a>
+      <a class="btn" id="buyTop" href="#buy">Soon<span class="full"> · how to buy</span></a>
     </nav>
   </header>
 
@@ -185,8 +185,8 @@ details.preview input{width:100%;accent-color:var(--accent)}
     <h1>Nobody's gotten a <span class="blur">clear picture</span>. Yet.</h1>
     <p class="defn"><b><span class="b">blob</span>·squatch</b> <span class="pron">/ˈblɑbˌskwɑtʃ/</span> <i>noun.</i> A blurry photo someone swears is Bigfoot.</p>
     <p class="lede">Blobsquatch is the NEAR mascot nobody believes in. A guy in a $40 Bigfoot suit, his buddy Barry on camera, and decades of blurry photos. Every chain has a meme coin. NEAR has a cryptid. You had to be NEAR.</p>
-    <div class="ctas"><a class="btn" href="#buy">Buy $BLOBSQUATCH</a><a class="btn ghost" href="#game">Play Snap the Squatch</a></div>
-    <div class="ca cachip"><span class="lbl">Contract</span><code id="caTop">Posted at launch</code><button class="copyBtn" data-target="caTop">Copy</button></div>
+    <div class="ctas"><a class="btn" id="buyHero" href="#buy">How to buy $BLOBSQUATCH</a><a class="btn ghost" href="#game">Play Snap the Squatch</a></div>
+    <div class="ca cachip"><span class="lbl">Contract</span><code id="caTop">Posted at launch</code><button class="copyBtn" data-target="caTop" hidden>Copy</button></div>
   </section>
 
   <section class="stagebox" id="spot">
@@ -205,6 +205,11 @@ details.preview input{width:100%;accent-color:var(--accent)}
     <div class="modes" id="preview" role="group" aria-label="Preview the chart modes"><span>Preview the chart:</span><button class="chip" data-pct="0" aria-pressed="true">Normal</button><button class="chip" data-pct="5" aria-pressed="false">Pumping</button><button class="chip" data-pct="-5" aria-pressed="false">Dumping</button></div>
     <p class="note">At launch the scene follows the real $BLOBSQUATCH chart. Up 2% in the last hour, they both lose it. Down 2%, Blobsquatch hides and Barry dozes off.</p>
     <p class="status" id="claimStatus" role="status"></p>
+  </section>
+
+  <section id="chart">
+    <h2>The chart</h2>
+    <div class="panel" id="chartBox"><p class="note" style="margin:0" id="chartSoon">No pool, no chart yet. It shows up here the moment Blobsquatch trades. Until then, the preview buttons above show how he reacts.</p></div>
   </section>
 
   <section id="sightings">
@@ -283,7 +288,7 @@ details.preview input{width:100%;accent-color:var(--accent)}
 
   <section id="stash">
     <h2>Squatcher Stash</h2>
-    <p class="sub">The community's fund. It starts with 1% of the supply, and it collects 1 NEAR from every NFT mint plus 1% of every NFT resale.</p>
+    <p class="sub">The community's fund. Any seed and every payment is posted with its transaction. It collects 1 NEAR from every NFT mint plus 1% of every NFT resale.</p>
     <div class="nums three" aria-label="Receipts">
       <div class="num"><span>Raised from mints</span><b id="rRaised">0 NEAR</b><p>Every paid mint, counted from the chain.</p></div>
       <div class="num"><span>Burned</span><b id="rBurned">0</b><p>$BLOBSQUATCH bought on the open market and burned.</p></div>
@@ -305,36 +310,49 @@ details.preview input{width:100%;accent-color:var(--accent)}
         <div class="empty">Every Stash payment and every burn gets logged here with a link to the transaction. The first entry lands at launch.</div>
       </div>
     </div>
-    <div class="ca"><span class="lbl">Stash wallet</span><code id="stashAddr">Posted at launch</code><button class="copyBtn" data-target="stashAddr">Copy</button></div>
+    <div class="ca"><span class="lbl">Stash wallet</span><code id="stashAddr">Posted at launch</code><button class="copyBtn" data-target="stashAddr" hidden>Copy</button></div>
   </section>
 
   <section id="buy">
     <h2>Get $BLOBSQUATCH</h2>
     <div class="nums">
-      <div class="num"><span>Total supply</span><b>1 billion</b><p>1,000,000,000 $BLOBSQUATCH. No more can ever be made, and every NFT mint burns some.</p></div>
-      <div class="num"><span>Airdrop</span><b>Coming</b><p>A share of the supply goes to active NEAR wallets. The size and snapshot get posted after launch.</p></div>
-      <div class="num"><span>Liquidity</span><b>All in the pool</b><p>The whole launch supply goes into a public NEAR pool from the first block. No presale, no bonding curve, and 0% buy or sell tax.</p></div>
-      <div class="num"><span>Team</span><b>Bought, not minted</b><p>No free team allocation. The team buys at launch like everyone else, from the team wallet posted below, so you can watch every token it holds. Part of that buy seeds the Squatcher Stash.</p></div>
+      <div class="num"><span>Total supply</span><b>1 billion</b><p>1,000,000,000 $BLOBSQUATCH, minted once at launch. NFT mints burn some.</p></div>
+      <div class="num"><span>Airdrop</span><b>Maybe later</b><p>Only if there is real life here. Nothing is promised.</p></div>
+      <div class="num"><span>Trading</span><b>Its own pool</b><p>Blobsquatch trades from the first block in its own public pool on RHEA. No presale, no bonding curve. <span id="taxLine">Token tax: see the token page.</span> The pool takes a 1% swap fee.</p></div>
+      <div class="num"><span>Team</span><b>Bought, not minted</b><p>No free team allocation. Anything the team holds, it bought. JustHoot lets the creator buy inside the launch transaction, before anyone else can trade, so if the team buys, that is when. The team wallet is posted below: watch every token it holds. Any Stash seed is posted with its transaction.</p></div>
     </div>
     <ol class="plain buysteps">
       <li>Get a NEAR wallet, like Meteor, HOT, or MyNearWallet.</li>
       <li>Buy some NEAR and send it to your wallet.</li>
-      <li>Open the Blobsquatch launch, or paste the contract into a NEAR swap. Links go up at launch.</li>
+      <li id="buyStep">The Blobsquatch launch link goes up here at launch. Nothing to click yet.</li>
       <li>Swap for $BLOBSQUATCH. You're a Squatcher.</li>
     </ol>
-    <div class="ca"><span class="lbl">Contract</span><code id="ca">Posted at launch</code><button class="copyBtn" data-target="ca">Copy</button></div>
-    <div class="ca"><span class="lbl">Team wallet</span><code id="dev">Posted at launch</code><button class="copyBtn" data-target="dev">Copy</button></div>
+    <div class="ca"><span class="lbl">Contract</span><code id="ca">Posted at launch</code><button class="copyBtn" data-target="ca" hidden>Copy</button></div>
+    <div class="ca"><span class="lbl">Team wallet</span><code id="dev">Posted at launch</code><button class="copyBtn" data-target="dev" hidden>Copy</button></div>
   </section>
 
   <footer>
     <p>$BLOBSQUATCH is a meme token for fun, with no intrinsic value and no expectation of financial return. Not financial advice. Blobsquatch is a fan of NEAR and isn't affiliated with or endorsed by the NEAR Foundation.</p>
     <p>No clear photos of Bigfoot were taken in the making of this site.</p>
-    <p><a href="https://x.com/BlobsquatchNEAR" target="_blank" rel="noopener">X</a> · <a href="https://t.me/blobsquatch" target="_blank" rel="noopener">Telegram</a> · <a href="https://github.com/distractedtremp/Blobsquatch" target="_blank" rel="noopener">GitHub</a></p>
+    <p><a href="https://x.com/BlobsquatchNEAR" target="_blank" rel="noopener">X</a> · <a id="tgFoot" target="_blank" rel="noopener" hidden>Telegram</a><span id="tgSoon">Telegram opens at launch</span> · <a href="https://github.com/distractedtremp/Blobsquatch" target="_blank" rel="noopener">GitHub</a></p>
   </footer>
 </div>
 
 <script src="img/sq/manifest.js"></script>
 <script>
+// ===================== LAUNCH CONFIG =====================
+// Empty value = honest pre-launch state. Fill a value in and reload: that part of the page goes live. Nothing else needs editing.
+// Never put a seed phrase or private key anywhere in this file (the repo is public).
+const LAUNCH={
+  TICKER:'BLOBSQUATCH',   // PLACEHOLDER (ticker): JustHoot allows 10 characters and BLOBSQUATCH is 11, so Guy picks one. Written without the $. Every "$BLOBSQUATCH" in the page text swaps to it at load, but link previews and search read the static HTML, so ALSO edit by hand the two static head lines that hold it: <title> (line 4) and og:title (line 8). Plain find-and-replace of $BLOBSQUATCH in this file does both. The meta description and twitter tags do not contain the ticker.
+  CONTRACT:'',            // PLACEHOLDER (contract address): the token contract on NEAR. Fills the Contract rows and turns their Copy buttons on.
+  BUY_URL:'',             // PLACEHOLDER (buy button): https:// link to the token page on JustHoot (or RHEA). Turns the "How to buy" buttons into Buy buttons.
+  DEX_PAIR:'',            // PLACEHOLDER (DexScreener chart): the pair address from the DexScreener URL (dexscreener.com/near/<PAIR>). Shows the chart and turns on the live pump/dump scene.
+  TEAM_WALLET:'',         // PLACEHOLDER (team wallet): the public NEAR account that makes the launch buy. Fills the Team wallet row.
+  STASH_WALLET:'',        // PLACEHOLDER (Stash wallet): the public NEAR account of the Squatcher Stash. Fills the Stash wallet row.
+  TAX_OFF:false,          // PLACEHOLDER (token tax): set true ONLY if the transfer tax is Off at launch. Then the Trading card says "0% token tax"; otherwise it says the tax is on the token page.
+  TELEGRAM_URL:''         // PLACEHOLDER (Telegram): https://t.me/<group> once Guy owns it. Shows every Telegram link; until then the footer says it opens at launch.
+};
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DPRx=()=>Math.min(1.5,devicePixelRatio||1);
@@ -672,7 +690,7 @@ $('snapBtn').addEventListener('click',async()=>{
   setMode('minting');
   try{
     say('Connecting your wallet…');await connect();
-    say(`Approve the mint in your wallet: ${MINT_PRICE}, or free if you hold ${FREE_HOLD} $BLOBSQUATCH.`);
+    say(`Approve the mint in your wallet: ${MINT_PRICE}, or free if you hold ${FREE_HOLD} $${LAUNCH.TICKER}.`);
     const r=await window.BLOBSQUATCH_WALLET.mint();
     S.nft={id:r.tokenId,...(r.traits||{}),preview:false};say('');setMode('twig');
   }catch(e){setMode('ready');const m=e&&e.message||'';say(/sold out|already/i.test(m)?m:'Nothing was minted. Tap Snap a pic to try again.')}
@@ -765,8 +783,8 @@ function sceneDump(t,dt,k){
 }
 
 // ---- chart input ----
-// At launch: paste the $BLOBSQUATCH pair address from DexScreener (the Ref Finance pool) here.
-const PAIR='';
+// The pair address comes from LAUNCH.DEX_PAIR (config block at the top of this script).
+const PAIR=LAUNCH.DEX_PAIR;
 const SIGHTINGS=0; // hand-updated from the #Blobsquatch sighting count
 {const el=document.getElementById('sightTally');if(el&&SIGHTINGS>0)el.textContent=`${SIGHTINGS.toLocaleString()} sightings reported. Still no clear picture.`}
 const PUMP=2,DUMP=-2; // % change over the last hour
@@ -1000,6 +1018,28 @@ $('wConnect').addEventListener('click',async()=>{
   if(!window.BLOBSQUATCH_WALLET){$('wStatus').textContent='Wallet connect turns on at launch.';return}
   try{await connect()}catch(_){$('wStatus').textContent="Couldn't connect. Try again from your wallet app."}
 });
+// ---- apply LAUNCH config (runs once at load) ----
+{const L=LAUNCH,https=u=>/^https:\/\//.test(u||'');
+  const fill=(id,v)=>{if(!v)return;$(id).textContent=v;const bt=document.querySelector('.copyBtn[data-target="'+id+'"]');if(bt)bt.hidden=false};
+  fill('caTop',L.CONTRACT);fill('ca',L.CONTRACT);fill('dev',L.TEAM_WALLET);fill('stashAddr',L.STASH_WALLET);
+  if(https(L.BUY_URL)){
+    const t=$('buyTop');t.href=L.BUY_URL;t.target='_blank';t.rel='noopener';t.innerHTML='Buy<span class="full"> $BLOBSQUATCH</span>';
+    const h=$('buyHero');h.href=L.BUY_URL;h.target='_blank';h.rel='noopener';h.textContent='Buy $BLOBSQUATCH';
+    const s=$('buyStep');s.textContent='';const a=document.createElement('a');a.href=L.BUY_URL;a.target='_blank';a.rel='noopener';a.textContent='Open the Blobsquatch token page';s.append(a,L.CONTRACT?', or paste the contract into a NEAR swap.':'.');
+  }
+  if(https(L.TELEGRAM_URL)){['tgTop','tgFoot'].forEach(id=>{const a=$(id);a.href=L.TELEGRAM_URL;a.hidden=false});$('tgSoon').hidden=true}
+  if(L.DEX_PAIR&&/^[A-Za-z0-9._:-]+$/.test(L.DEX_PAIR)){
+    const f=document.createElement('iframe');f.src='https://dexscreener.com/near/'+encodeURIComponent(L.DEX_PAIR)+'?embed=1&theme=dark&trades=0&info=0';f.title='$'+L.TICKER+' chart on DexScreener';f.loading='lazy';f.style.cssText='width:100%;height:460px;border:0;border-radius:12px';
+    $('chartSoon').hidden=true;$('chartBox').appendChild(f);
+  }
+  if(L.TAX_OFF===true)$('taxLine').textContent='0% token tax.';
+  // ticker swap: only when it differs from the placeholder
+  if(L.TICKER&&L.TICKER!=='BLOBSQUATCH'){const from='$BLOBSQUATCH',to='$'+L.TICKER;
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)if(n.nodeValue.includes(from))n.nodeValue=n.nodeValue.split(from).join(to);
+    document.title=document.title.split(from).join(to);
+    document.querySelectorAll('meta[content*="BLOBSQUATCH"]').forEach(m=>m.content=m.content.split(from).join(to));
+  }
+}
 function logPlay(score){if(!account||!GAME_LOG_URL)return;fetch(GAME_LOG_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({account,score,at:Date.now()})}).catch(()=>{})}
 </script>
 
