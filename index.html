@@ -288,7 +288,7 @@ details.preview input{width:100%;accent-color:var(--accent)}
 
   <section id="stash">
     <h2>Squatcher Stash</h2>
-    <p class="sub">The community's fund. It starts with 1% of the supply, and it collects 1 NEAR from every NFT mint plus 1% of every NFT resale.</p>
+    <p class="sub">The community's fund. Any seed and every payment is posted with its transaction. It collects 1 NEAR from every NFT mint plus 1% of every NFT resale.</p>
     <div class="nums three" aria-label="Receipts">
       <div class="num"><span>Raised from mints</span><b id="rRaised">0 NEAR</b><p>Every paid mint, counted from the chain.</p></div>
       <div class="num"><span>Burned</span><b id="rBurned">0</b><p>$BLOBSQUATCH bought on the open market and burned.</p></div>
@@ -318,8 +318,8 @@ details.preview input{width:100%;accent-color:var(--accent)}
     <div class="nums">
       <div class="num"><span>Total supply</span><b>1 billion</b><p>1,000,000,000 $BLOBSQUATCH, minted once at launch. NFT mints burn some.</p></div>
       <div class="num"><span>Airdrop</span><b>Maybe later</b><p>Only if there is real life here. Nothing is promised.</p></div>
-      <div class="num"><span>Trading</span><b>Its own pool</b><p>Blobsquatch trades from the first block in its own public pool on RHEA. No presale, no bonding curve, 0% token tax. The pool takes a 1% swap fee.</p></div>
-      <div class="num"><span>Team</span><b>Bought, not minted</b><p>No free team allocation. The team buys at launch, and its first buy lands in the launch transaction, before anyone else can trade. The team wallet is posted below, so you can watch every token it holds. Part of that buy seeds the Squatcher Stash.</p></div>
+      <div class="num"><span>Trading</span><b>Its own pool</b><p>Blobsquatch trades from the first block in its own public pool on RHEA. No presale, no bonding curve. <span id="taxLine">Token tax: see the token page.</span> The pool takes a 1% swap fee.</p></div>
+      <div class="num"><span>Team</span><b>Bought, not minted</b><p>No free team allocation. Anything the team holds, it bought. JustHoot lets the creator buy inside the launch transaction, before anyone else can trade, so if the team buys, that is when. The team wallet is posted below: watch every token it holds. Any Stash seed is posted with its transaction.</p></div>
     </div>
     <ol class="plain buysteps">
       <li>Get a NEAR wallet, like Meteor, HOT, or MyNearWallet.</li>
@@ -344,12 +344,13 @@ details.preview input{width:100%;accent-color:var(--accent)}
 // Empty value = honest pre-launch state. Fill a value in and reload: that part of the page goes live. Nothing else needs editing.
 // Never put a seed phrase or private key anywhere in this file (the repo is public).
 const LAUNCH={
-  TICKER:'BLOBSQUATCH',   // PLACEHOLDER (ticker): JustHoot allows 10 characters and BLOBSQUATCH is 11, so Guy picks one. Written without the $. Every "$BLOBSQUATCH" on the page swaps to it.
+  TICKER:'BLOBSQUATCH',   // PLACEHOLDER (ticker): JustHoot allows 10 characters and BLOBSQUATCH is 11, so Guy picks one. Written without the $. Every "$BLOBSQUATCH" in the page text swaps to it at load, but link previews and search read the static HTML, so ALSO edit by hand the two static head lines that hold it: <title> (line 4) and og:title (line 8). Plain find-and-replace of $BLOBSQUATCH in this file does both. The meta description and twitter tags do not contain the ticker.
   CONTRACT:'',            // PLACEHOLDER (contract address): the token contract on NEAR. Fills the Contract rows and turns their Copy buttons on.
   BUY_URL:'',             // PLACEHOLDER (buy button): https:// link to the token page on JustHoot (or RHEA). Turns the "How to buy" buttons into Buy buttons.
   DEX_PAIR:'',            // PLACEHOLDER (DexScreener chart): the pair address from the DexScreener URL (dexscreener.com/near/<PAIR>). Shows the chart and turns on the live pump/dump scene.
   TEAM_WALLET:'',         // PLACEHOLDER (team wallet): the public NEAR account that makes the launch buy. Fills the Team wallet row.
   STASH_WALLET:'',        // PLACEHOLDER (Stash wallet): the public NEAR account of the Squatcher Stash. Fills the Stash wallet row.
+  TAX_OFF:false,          // PLACEHOLDER (token tax): set true ONLY if the transfer tax is Off at launch. Then the Trading card says "0% token tax"; otherwise it says the tax is on the token page.
   TELEGRAM_URL:''         // PLACEHOLDER (Telegram): https://t.me/<group> once Guy owns it. Shows every Telegram link; until then the footer says it opens at launch.
 };
 const $=id=>document.getElementById(id);
@@ -1031,6 +1032,7 @@ $('wConnect').addEventListener('click',async()=>{
     const f=document.createElement('iframe');f.src='https://dexscreener.com/near/'+encodeURIComponent(L.DEX_PAIR)+'?embed=1&theme=dark&trades=0&info=0';f.title='$'+L.TICKER+' chart on DexScreener';f.loading='lazy';f.style.cssText='width:100%;height:460px;border:0;border-radius:12px';
     $('chartSoon').hidden=true;$('chartBox').appendChild(f);
   }
+  if(L.TAX_OFF===true)$('taxLine').textContent='0% token tax.';
   // ticker swap: only when it differs from the placeholder
   if(L.TICKER&&L.TICKER!=='BLOBSQUATCH'){const from='$BLOBSQUATCH',to='$'+L.TICKER;
     const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)if(n.nodeValue.includes(from))n.nodeValue=n.nodeValue.split(from).join(to);
