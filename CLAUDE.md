@@ -1,10 +1,10 @@
-# Blobsquatch ($BLOBSQUATCH) — project guide for Claude Code
+# Blobsquatch ($BLOB) — project guide for Claude Code
 
 Read this first, then the file in `docs/` that matches the task. This folder is the handoff from a long Cowork (claude.ai) design session. Everything decided there is written down here; nothing else carries over.
 
 ## What this is
 
-A memecoin on the NEAR blockchain, **$BLOBSQUATCH**, with:
+A memecoin on the NEAR blockchain, **$BLOB**, with:
 
 - a one-page website with an interactive canvas hero scene;
 - a chart-reactive pump and dump scene;
@@ -17,22 +17,23 @@ A **blobsquatch** is real Bigfoot-hunter slang for a blurry photo that's suppose
 
 - **The website is `index.html` at the repo root** (static, no build step; sprites in `img/sq/`). It has been reskinned from the old pink Bigfoot to the costume guy, animated pose to pose "on twos" with line boil (see `tools/boil.py`). `site/versions/` keeps v14 and v15 for reference.
 - **The concept:** Blobsquatch is now a regular guy in a cheap brown Bigfoot costume, faking Bigfoot sightings with his buddy Barry. The character art is locked in `art/locked/`, in a crude "MS Paint degen meme" style.
-- **Next job:** rebuild the site around the new concept. Follow `docs/REDESIGN_PLAN.md`, and keep everything else about the current site the same unless the plan says otherwise.
+- **Identity (decided 2026-12-13):** Blobsquatch is an original Bigfoot hoaxer and NEAR's own mascot, with no tie-in to any game or company.
+- **Launch status:** not launched. Ticker is $BLOB; the name stays Blobsquatch. The launch plan, brief, brand story and open questions live in a separate private repo, `distractedtremp/Blobsquatch-launch` (checked out next to this folder). **This repo is public: never put launch plans, dates or unposted copy here.**
+- **Voice:** sly trickster, never bored.
+- **Next job:** for launch work, read `docs/LAUNCH_RUNBOOK.md` in the private repo. For the site, read `docs/REDESIGN_PLAN.md` and `docs/CURRENT_SITE_SPEC.md` here.
+- **Deploys:** merges to `main` publish only `index.html`, `CNAME`, `img/` and `brand/` (see `.github/workflows/pages.yml`). A new top-level file the page needs must be added there.
 
 ## File map
 
 | Path | What |
 |---|---|
 | `docs/STYLE_RULES.md` | **Hard art style rules (read before any art work).** Flat color, thick uneven outlines, no detail, rubbery proportions. |
-| `docs/BRAND_STORY.md` | The decision: NEAR mascot is the identity, GTA 6 is the launch wink. Copy drafts, petition design, launch timeline. |
-| `docs/PROJECT_BRIEF.md` | The coin, NFTs, launch, story and copy lines. The "why" behind everything. |
 | `docs/CHARACTER_BIBLE.md` | The locked character: rules, palette, style, the locked images and their Canva links, plus what's still needed. |
 | `docs/CURRENT_SITE_SPEC.md` | An exact spec of the current site: every section with copy verbatim, state machine, every scene, the game, a function index with line numbers, and quirks. |
 | `docs/PUMP_DANCE.md` | The exact current pump dance, and the new bouncing-mask dance design. |
 | `docs/REDESIGN_PLAN.md` | A scene-by-scene plan for the new-concept site. |
 | `docs/ART_PIPELINE.md` | How the art is made: AI image prompts that worked, rules that prevent drift, and how sprites are cut and embedded. |
 | `docs/HISTORY.md` | How the concept evolved and what was rejected and why. Read it before suggesting a "new" idea. |
-| `docs/OPEN_QUESTIONS_AND_RISKS.md` | Undecided items and legal/IP flags. |
 | `site/blobsquatch.html` | The live site file (v15), exactly as published. It has no doctype; see the spec. |
 | `site/blobsquatch-standalone.html` | The same site wrapped so it opens directly in a browser. |
 | `site/versions/blobsquatch-v14.html` | The previous version, with a code-drawn blank-faced blob. Its pump dance is the one the owner found funniest. |
