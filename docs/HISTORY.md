@@ -4,9 +4,11 @@
 
 The name went RABES → $RABIES → $GUANO (dropped) → **Blobsquatch / $BLOBSQUATCH**. The original NEAR idea was near/far, and that's still the core joke: **you had to be NEAR.**
 
+The ticker became **$BLOB** on 2026-12-13, because JustHoot caps tickers at 10 characters. Guy's reasoning: "blob" is the part no other Bigfoot coin has, and a cut-off name like $BLOBSQUAT would look like a mistake.
+
 ## Character evolution
 
-1. **A pink code-drawn blob (site v1–v14).** Simple ellipses with a blank "blah" face. The owner later said this deadpan blankness on the pump screen was **funnier** than what replaced it.
+1. **A pink code-drawn blob (site v1–v14).** Simple ellipses with a blank "blah" face. The owner later said this blank face on the pump screen was **funnier** than what replaced it.
 2. **"Flat Fuzz" pink sprite (v15, the live site).** Cut from an AI master (pink fur, rose face/hands/feet, lighter belly) with sassy/happy faces. **Sassy was rejected** as less funny.
 3. **Clueless pink Bigfoot explorations.**
    - Color tests: purple, pink+white, NEAR-green skin. Green skin looked like a goblin or witch, and the owner rejected renaming to "BlobGoblin".
@@ -40,3 +42,7 @@ The name went RABES → $RABIES → $GUANO (dropped) → **Blobsquatch / $BLOBSQ
 - **Copying the Chad drawing, Pepe, Pink Panther, Labubu and similar characters.** IP.
 - **The "Blobsquash" Halloween variant,** squash-colored. Parked as a seasonal idea.
 - **Making the site's green the NEAR logo or putting the "N" on him.** Not allowed. It's NEAR's trademark, and the footer says the project isn't affiliated.
+
+## Identity decision (2026-12-13)
+
+Blobsquatch has to be one character. Two options were argued: (A) he is a Bigfoot from a famous game, riding its release; (B) he is a totally original Bigfoot, NEAR's own mascot. **B won.** The game had already come out, so the launch-timing hook had expired, a studio's own Bigfoot was now in it, and tying a token to another company's character carried IP and takedown risk. The earlier "NEAR mascot first, GTA as the wink" blend is dropped; no GTA references remain in the brand, site or launch copy.

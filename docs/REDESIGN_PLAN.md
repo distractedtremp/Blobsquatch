@@ -72,7 +72,7 @@ Known bug: a bear can be snapped repeatedly for −50 each time.
 
 1. **"How Bigfoot Is Made":** a crude cutaway diagram of the suit with four labeled parts (stilts, arm extensions, shoulder pads, loose mask). Could also be an "x-ray" on tap or hover over the suit. The art is still needed.
 2. **The behind-the-scenes reveal:** at a big milestone (sellout, a market-cap goal or the reveal date), the mask comes off in a photo of Barry and the guy high-fiving, glasses on. It could live in the NFT section or as a special hero state after the milestone.
-3. **"Get in the Suit":** a calendar where anyone can pay in $BLOBSQUATCH to put **their own face** in the suit for a day, max 2 days in a row. That day's site Bigfoot uses their face in the eye holes and neck gap; an AI pipeline composites it. Rules:
+3. **"Get in the Suit":** a calendar where anyone can pay in $BLOB to put **their own face** in the suit for a day, max 2 days in a row. That day's site Bigfoot uses their face in the eye holes and neck gap; an AI pipeline composites it. Rules:
    - own face only, with a consent checkbox;
    - no minors;
    - manual approval before anything goes live;

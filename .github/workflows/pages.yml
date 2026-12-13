@@ -21,8 +21,12 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      # Publish only what the page needs. docs/, art/, tools/ and site/ stay off the website.
+      - run: |
+          mkdir _site
+          cp -r index.html CNAME .nojekyll img brand _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
