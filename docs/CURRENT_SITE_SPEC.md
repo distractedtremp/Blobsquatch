@@ -2,6 +2,13 @@
 
 Source of truth: `site/blobsquatch.html` (957 lines, 229,486 bytes, last modified Oct 21). This document describes that file exactly as it is. Line numbers (`L123`) refer to that file. Screenshots are in `../screenshots/` (see section 11).
 
+## 0. Changes since this spec was written (live `index.html`)
+
+This spec describes `site/blobsquatch.html` (v15). The live file is the root `index.html`, which has moved on. This section lists where it differs, newest first, and wins over anything below.
+
+- **Identity (Option B, `docs/IDENTITY_DECISION.md`):** Blobsquatch is an original Bigfoot hoaxer and NEAR's mascot, with no game tie-in. The `#sightings` section ("The sighting record") now has three cards from our own lore: 1967 "First blur", Later "Barry's worst", Now "Named". Its sub line reads "Since 1967: three sightings, zero clear pictures." The X intent link ("Report a sighting") and the "See the sighting log" search link both use `#Blobsquatch` with `@BlobsquatchNEAR`. The `SIGHTINGS` constant is still hand-updated, from the `#Blobsquatch` sighting count.
+
+
 ---
 
 ## 1. Overview
